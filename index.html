@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="VFBOX Academia — treinamento funcional, força e movimento em Recife e Olinda.">
+
+  <title>VFBOX Academia | Sua evolução começa aqui</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- TELA DE ABERTURA LARANJA -->
+  <style>
+    #vfbox-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at center, rgba(255,107,0,0.18), transparent 55%),
+        #080808;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+
+    #vfbox-intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: introAppear 1s ease forwards;
+    }
+
+    .intro-logo {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      animation: introLogo 1.2s ease forwards;
+      filter: drop-shadow(0 0 22px rgba(255,107,0,.4));
+    }
+
+    .intro-name {
+      color: #ffffff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .intro-name span {
+      color: #ff6b00;
+    }
+
+    .intro-academia {
+      color: #ff8b32;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      margin-top: 9px;
+    }
+
+    .intro-slogan {
+      color: #aaaaaa;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-top: 28px;
+    }
+
+    .intro-loader {
+      width: 180px;
+      height: 3px;
+      background: #252525;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 30px;
+    }
+
+    .intro-loader span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #ff6b00, #ff8b32);
+      border-radius: 20px;
+      animation: introLoading 2.3s ease forwards;
+    }
+
+    .intro-caption {
+      color: #666666;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-top: 13px;
+    }
+
+    @keyframes introAppear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes introLogo {
+      from {
+        opacity: 0;
+        transform: scale(.75);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes introLoading {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .intro-logo {
+        width: 95px;
+        height: 95px;
+      }
+
+      .intro-name {
+        font-size: 52px;
+      }
+
+      .intro-academia {
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #vfbox-intro,
+      .intro-content,
+      .intro-logo,
+      .intro-loader span {
+        animation: none;
+        transition: none;
+      }
+
+      .intro-loader span {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ABERTURA VFBOX -->
+  <div id="vfbox-intro" aria-label="Carregando VFBOX Academia">
+    <div class="intro-content">
+
+      <img
+        src="https://instasize.com/api/image/8dc8bf3aae23a88e964a9569eb8bfbf7a9624448d54b168f5f0857a433441f1b.jpeg"
+        alt="VFBOX Academia"
+        class="intro-logo"
+      >
+
+      <h1 class="intro-name">VF<span>BOX</span></h1>
+
+      <div class="intro-academia">ACADEMIA</div>
+
+      <p class="intro-slogan">SUA EVOLUÇÃO COMEÇA AQUI</p>
+
+      <div class="intro-loader">
+        <span></span>
+      </div>
+
+      <p class="intro-caption">PREPARANDO SUA EXPERIÊNCIA...</p>
+
+    </div>
+  </div>
+
+  <div class="top-strip">
+    <span>RECIFE • OLINDA</span>
+    <span>TREINAMENTO FUNCIONAL PARA TODOS OS NÍVEIS</span>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="header" id="topo">
+
+    <a class="brand" href="#inicio">
+      <img src="https://instasize.com/api/image/8dc8bf3aae23a88e964a9569eb8bfbf7a9624448d54b168f5f0857a433441f1b.jpeg" alt="Logo VFBOX Academia" class="brand-logo">
+      <span class="brand-name">VF<span>BOX</span><small>ACADEMIA</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <i></i><i></i><i></i>
+    </button>
+
+    <nav class="nav" id="mainNav">
+      <a class="active" href="#inicio">Início</a>
+      <a href="#academia">A Academia</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#planos">Planos</a>
+      <a href="#nutricao">Nutrição</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#localizacao">Localização</a>
+      <button class="nav-account" data-open-auth>♙ Área do aluno</button>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">VFBOX ACADEMIA • RECIFE E OLINDA</p>
+
+        <h1>
+          MAIS QUE<br>
+          TREINAMENTO.<br>
+          <em>UMA NOVA VERSÃO<br>DE VOCÊ.</em>
+        </h1>
+
+        <p class="hero-copy">
+          Treinamento funcional para todos os níveis.
+          Na academia ou na praia, sua evolução começa aqui.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-orange" href="#contato">QUERO TREINAR <span>→</span></a>
+          <a class="btn btn-outline" href="#academia">CONHEÇA A VFBOX</a>
+        </div>
+
+        <div class="hero-locations">
+          <span>⌖ Recife - PE</span>
+          <span>⌖ Olinda - PE</span>
+          <span>Treino na praia</span>
+        </div>
+      </div>
+
+      <aside class="login-card">
+        <p class="eyebrow">ÁREA EXCLUSIVA</p>
+        <h2>Acesse sua conta</h2>
+        <p>Acompanhe seus treinos e fique por dentro das novidades.</p>
+
+        <button class="btn btn-orange full" data-open-auth data-mode="login">ENTRAR</button>
+        <button class="btn btn-outline full" data-open-auth data-mode="register">CRIAR CONTA</button>
+
+        <small>Quer conhecer a academia primeiro?</small>
+        <a class="whatsapp-link" href="#contato">Fale com nossa equipe ↗</a>
+      </aside>
+
+      <div class="hero-bottom">
+        <span>01 / 04</span>
+        <span>FORÇA • MOVIMENTO • COMUNIDADE</span>
+        <span>ROLE PARA DESCOBRIR ↓</span>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="feature-bar reveal">
+      <a href="#modalidades"><b>✦</b><span>Treinamento<br>Funcional</span></a>
+      <a href="#modalidades"><b>⌁</b><span>Treino na<br>Praia</span></a>
+      <a href="#nutricao"><b>✚</b><span>Acompanhamento<br>Nutricional</span></a>
+      <a href="#equipe"><b>♟</b><span>Equipe<br>Especializada</span></a>
+      <a href="#resultados"><b>♛</b><span>Resultados<br>Reais</span></a>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section intro-grid" id="academia">
+      <div class="intro-photo photo-card">
+        <span class="photo-label">NOSSA HISTÓRIA</span>
+      </div>
+
+      <div class="intro-text">
+        <p class="eyebrow">SOBRE A VFBOX</p>
+        <h2>UM TIME.<br><em>UMA COMUNIDADE.</em><br>MUITAS CONQUISTAS.</h2>
+        <p>
+          A VFBOX reúne pessoas com diferentes objetivos em torno
+          do movimento, da saúde e da evolução.
+          Conheça nossa proposta e descubra como fazer parte dessa comunidade.
+        </p>
+        <a class="text-link" href="#contato">VENHA CONHECER →</a>
+      </div>
+    </section>
+
+    <!-- MODALIDADES -->
+    <section class="section" id="modalidades">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ENCONTRE SEU MOVIMENTO</p>
+          <h2>NOSSAS <em>MODALIDADES</em></h2>
+        </div>
+        <p>Treinos para diferentes objetivos e níveis.</p>
+      </div>
+
+      <div class="cards three">
+        <article class="image-card workout">
+          <div>
+            <span class="tag">01 / TREINAMENTO</span>
+            <h3>FUNCIONAL</h3>
+            <p>Movimento, força e condicionamento em aulas dinâmicas.</p>
+            <a href="#contato">SAIBA MAIS ↗</a>
+          </div>
+        </article>
+
+        <article class="image-card beach">
+          <div>
+            <span class="tag">02 / AO AR LIVRE</span>
+            <h3>TREINO NA PRAIA</h3>
+            <p>Atividades externas para movimentar o corpo em grupo.</p>
+            <a href="#contato">SAIBA MAIS ↗</a>
+          </div>
+        </article>
+
+        <article class="image-card group">
+          <div>
+            <span class="tag">03 / ACOMPANHAMENTO</span>
+            <h3>CONSULTORIA</h3>
+            <p>Converse com a equipe sobre as opções de acompanhamento.</p>
+            <a href="#contato">SAIBA MAIS ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="plans-section" id="planos">
+      <div class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">COMECE SUA JORNADA</p>
+            <h2>PLANOS <em>VFBOX</em></h2>
+          </div>
+          <p>Encontre uma opção que combine com sua rotina.</p>
+        </div>
+
+        <div class="cards three plan-cards">
+          <article class="plan-card">
+            <span class="tag">PLANO 01</span>
+            <h3>ESSENCIAL</h3>
+            <p>Para quem quer conhecer as possibilidades de treino.</p>
+            <ul>
+              <li>Consulte modalidades</li>
+              <li>Consulte horários</li>
+              <li>Atendimento da equipe</li>
+            </ul>
+            <a class="btn btn-outline full" href="#contato">CONSULTAR PLANO</a>
+          </article>
+
+          <article class="plan-card featured">
+            <span class="tag">PLANO 02 • DESTAQUE</span>
+            <h3>EVOLUÇÃO</h3>
+            <p>Uma opção para manter constância na sua rotina.</p>
+            <ul>
+              <li>Consulte modalidades</li>
+              <li>Consulte horários</li>
+              <li>Informações de acompanhamento</li>
+            </ul>
+            <a class="btn btn-orange full" href="#contato">TENHO INTERESSE</a>
+          </article>
+
+          <article class="plan-card">
+            <span class="tag">PLANO 03</span>
+            <h3>PERSONALIZADO</h3>
+            <p>Converse com a equipe sobre sua necessidade.</p>
+            <ul>
+              <li>Atendimento individualizado</li>
+              <li>Consulte disponibilidade</li>
+              <li>Orientação sobre opções</li>
+            </ul>
+            <a class="btn btn-outline full" href="#contato">FALAR COM A EQUIPE</a>
+          </article>
+        </div>
+      </div>
+
+      <p class="disclaimer">Valores, condições e benefícios devem ser confirmados com a VFBOX.</p>
+    </section>
+
+    <!-- NUTRIÇÃO -->
+    <section class="section split-section" id="nutricao">
+      <div class="split-image nutrition-image"></div>
+
+      <div class="split-copy">
+        <p class="eyebrow">CUIDADO ALÉM DO TREINO</p>
+        <h2>NUTRIÇÃO<br><em>ESPORTIVA</em></h2>
+        <p>
+          Conheça a possibilidade de acompanhamento nutricional
+          e saiba como a orientação de um profissional pode fazer
+          parte da sua rotina.
+        </p>
+        <a class="btn btn-orange" href="#contato">QUERO SABER MAIS →</a>
+        <small>Consulte a academia sobre profissional, agenda e serviços.</small>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section class="section team-section" id="equipe">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">QUEM CAMINHA COM VOCÊ</p>
+          <h2>NOSSA <em>EQUIPE</em></h2>
+        </div>
+        <p>Conheça os profissionais que fazem parte da VFBOX.</p>
+      </div>
+
+      <div class="team-about">
+
+        <div class="team-photo">
+          <img
+            src="https://instasize.com/api/image/6679d7700f5bbddc56437259eeff67f3f13e41fcbe44d4a0764999625c6e5ecf.jpeg"
+            alt="Equipe VFBOX Academia"
+          >
+        </div>
+
+        <div class="team-content">
+
+          <span class="eyebrow">NOSSA HISTÓRIA • NOSSO PROPÓSITO</span>
+
+          <h3>
+            Uma equipe, um propósito,
+            <span>milhares de possibilidades.</span>
+          </h3>
+
+          <p>
+            A VFBOX nasceu com um propósito: transformar vidas por meio
+            do treinamento, da disciplina e da determinação.
+          </p>
+
+          <p>
+            Acreditamos que cada pessoa possui seu próprio objetivo e que
+            nenhuma conquista acontece sozinha. Por trás de cada treino
+            existe dedicação, esforço e uma equipe comprometida em incentivar
+            cada aluno a superar seus limites.
+          </p>
+
+          <p></p>
+
+          <p class="team-highlight">
+            Na VFBOX, treinamos juntos, evoluímos juntos e conquistamos juntos.
+          </p>
+
+          <strong class="team-signature">
+            VFBOX ACADEMIA — SUA EVOLUÇÃO COMEÇA AQUI.
+          </strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="results-section" id="resultados">
+      <div class="section results-content">
+        <div>
+          <p class="eyebrow">HISTÓRIAS DA NOSSA COMUNIDADE</p>
+          <h2>RESULTADOS QUE<br><em>INSPIRAM.</em></h2>
+          <p>Conheça experiências, conquistas e depoimentos de quem treina na VFBOX.</p>
+          <a class="btn btn-orange" href="#contato">QUERO FAZER PARTE →</a>
+        </div>
+
+        <div class="result-box">
+          <strong>HISTÓRIAS REAIS</strong>
+          <span>Espaço para fotos e depoimentos de atletas.</span>
+          <small>Publique somente com autorização dos participantes.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÍDEOS -->
+    <section class="section" id="videos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">VÍDEOS E BASTIDORES</p>
+          <h2>VFBOX NA <em>PRÁTICA</em></h2>
+        </div>
+        <p>Veja a energia dos treinos, eventos e atividades da comunidade.</p>
+      </div>
+
+      <div class="cards video-grid">
+        <button type="button" class="video-card video-one" data-video="VIDEO_1">
+          <span class="play">▶</span>
+          <b>ROTINA DE TREINO</b>
+        </button>
+
+        <button type="button" class="video-card video-two" data-video="VIDEO_2">
+          <span class="play">▶</span>
+          <b>TREINO NA PRAIA</b>
+        </button>
+
+        <button type="button" class="video-card video-three" data-video="VIDEO_3">
+          <span class="play">▶</span>
+          <b>CONHEÇA A VFBOX</b>
+        </button>
+      </div>
+
+      <p class="disclaimer">Adicione os links dos vídeos oficiais no arquivo JavaScript.</p>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section class="location-section" id="localizacao">
+      <div class="section location-grid">
+        <div>
+          <p class="eyebrow">VENHA NOS VISITAR</p>
+          <h2>ENCONTRE A <em>VFBOX</em></h2>
+          <p>Confira os locais de treinamento e abra a rota no mapa.</p>
+
+          <div class="address-card">
+            <b>RECIFE • CAMPO GRANDE</b>
+            <span>Rua Odorico Mendes, 258 — Recife/PE</span>
+            <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Odorico+Mendes+258+Campo+Grande+Recife+PE">ABRIR ROTA ↗</a>
+          </div>
+
+          <div class="address-card">
+            <b>OLINDA</b>
+            <span>Consulte a equipe para confirmar o endereço e os horários.</span>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe title="Mapa da VFBOX em Campo Grande, Recife" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-34.925%2C-8.035%2C-34.88%2C-7.99&layer=mapnik&marker=-8.0125%2C-34.9025"></iframe>
+          <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=Rua%20Odorico%20Mendes%20258%20Recife%20PE">Abrir mapa maior ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="events-section">
+      <div class="section event-inner">
+        <div>
+          <p class="eyebrow">FIQUE POR DENTRO</p>
+          <h2>SEU PRÓXIMO TREINO<br>COMEÇA <em>AQUI.</em></h2>
+          <p>Acompanhe a programação de treinos externos, encontros e eventos especiais.</p>
+        </div>
+        <a class="btn btn-orange" href="#contato">CONSULTAR PROGRAMAÇÃO →</a>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact-section" id="contato">
+      <div class="section contact-inner">
+        <div>
+          <p class="eyebrow">FAÇA PARTE DO TIME</p>
+          <h2>VAMOS TREINAR<br><em>JUNTOS?</em></h2>
+          <p>Fale com a equipe e tire suas dúvidas sobre modalidades, horários e planos.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+          <label>
+            Seu nome
+            <input name="name" required maxlength="100" placeholder="Como podemos chamar você?">
+          </label>
+
+          <label>
+            Seu WhatsApp
+            <input name="phone" type="tel" required maxlength="20" placeholder="(81) 99999-9999">
+          </label>
+
+          <label>
+            O que deseja conhecer?
+            <select name="interest" required>
+              <option value="Quero conhecer a academia">Quero conhecer a academia</option>
+              <option value="Planos e mensalidades">Planos e mensalidades</option>
+              <option value="Treino funcional">Treino funcional</option>
+              <option value="Treino na praia">Treino na praia</option>
+              <option value="Acompanhamento nutricional">Acompanhamento nutricional</option>
+            </select>
+          </label>
+
+          <button class="btn btn-orange full" type="submit">ENVIAR INTERESSE →</button>
+          <small>O formulário abrirá uma conversa no WhatsApp.</small>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <a class="brand" href="#topo">
+      <img src="img/logo.webp" alt="Logo VFBOX Academia" class="brand-logo">
+      <span class="brand-name">
+        VF<span>BOX</span>
+        <small>ACADEMIA</small>
+      </span>
+    </a>
+
+    <div class="footer-links">
+      <a href="#academia">A Academia</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#planos">Planos</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#contato">Contato</a>
+    </div>
+
+    <p>© <span id="year"></span> VFBOX Academia. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- WHATSAPP -->
+  <a class="floating-whatsapp" id="floatingWhatsapp" href="#contato" aria-label="Fale com a VFBOX">✆</a>
+
+  <!-- MODAL LOGIN -->
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-auth></div>
+
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" data-close-auth aria-label="Fechar">×</button>
+
+      <p class="eyebrow">ÁREA DO ALUNO</p>
+      <h2 id="authTitle">BEM-VINDO À <em>VFBOX</em></h2>
+      <p class="modal-note">Esta versão é demonstrativa. O login real será integrado ao Supabase.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="selected" data-tab="login" aria-selected="true">Entrar</button>
+        <button type="button" data-tab="register" aria-selected="false">Criar conta</button>
+      </div>
+
+      <form id="authForm">
+        <label>
+          Seu e-mail
+          <input type="email" name="email" autocomplete="email" required placeholder="voce@email.com">
+        </label>
+
+        <label>
+          Senha
+          <input type="password" name="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
+        </label>
+
+        <button class="btn btn-orange full" type="submit" id="authSubmit">ENTRAR</button>
+      </form>
+
+      <p class="form-feedback" id="authFeedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- MODAL DE VÍDEOS -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-content">
+      <button id="closeVideo" aria-label="Fechar vídeo" type="button">×</button>
+      <iframe id="videoFrame" src="" title="Vídeo VFBOX" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- CONTROLE DA TELA DE ABERTURA -->
+  <script>
+    (function () {
+      const intro = document.getElementById('vfbox-intro');
+
+      if (!intro) return;
+
+      document.body.style.overflow = 'hidden';
+
+      function hideIntro() {
+        setTimeout(function () {
+          intro.classList.add('hide');
+          document.body.style.overflow = '';
+
+          setTimeout(function () {
+            intro.remove();
+          }, 800);
+        }, 2500);
+      }
+
+      if (document.readyState === 'complete') {
+        hideIntro();
+      } else {
+        window.addEventListener('load', hideIntro, { once: true });
+      }
+    })();
+  </script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
